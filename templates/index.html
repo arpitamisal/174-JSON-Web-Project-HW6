@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Search</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Stock Search</h1>
+
+    <div class="search-box">
+
+        <label>
+            Enter Stock Ticker Symbol
+            <span style="color:red">*</span>
+        </label>
+
+        <input
+            type="text"
+            id="ticker"
+            placeholder="Enter stock ticker symbol"
+        >
+
+        <button onclick="validateAndSearch()">
+            Search
+        </button>
+
+        <button onclick="clearResults()">
+            Clear
+        </button>
+
+    </div>
+
+    <p id="cacheMessage"></p>
+
+    <p id="errorMessage"></p>
+
+    <div id="tabs" class="tabs hidden">
+
+        <button
+            class="tab-button active"
+            onclick="openTab('companyTab')">
+            Company Outlook
+        </button>
+
+        <button
+            class="tab-button"
+            onclick="openTab('stockTab')">
+            Stock Summary
+        </button>
+
+        <button
+            class="tab-button"
+            onclick="openTab('historyTab'); loadHistory();">
+            Search History
+        </button>
+
+    </div>
+
+    <div id="companyTab" class="tab-content"></div>
+
+    <div id="stockTab" class="tab-content hidden"></div>
+
+    <div id="historyTab" class="tab-content hidden"></div>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
